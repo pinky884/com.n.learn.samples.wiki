@@ -16,6 +16,34 @@ Eg:
 
 `"1999/12/31" == dateYMD(today);`
 ```
+**Rules to follow if semiColons are omitted.**
 
+* Semi-colons are automatically inserted by the javascript engine at the end of line,block or a function.
+* Semi-colons should be inserted depending on the context of code/expression in next line.
+   Eg: var x
+       a = b
+       (f())
 
+The above code gets converted to 
+var x;
+a = b(f()); // which is wrong and prone to error.
+
+Semicolons should be inserted always if next line starts with one of 5 operators - '(','[','/','+','-'
+1. ( will be interpreted as beginning of an expression
+var x;
+a = b(f());
+2. [ will be considered as start of array notation
+`var x`
+`a = b`
+`['a','b','c'].forEach(function(){console.log("hello");});`
+The above code will be interpreted as
+`var x`
+`a = b['a','b','c'].forEach(function(){console.log("hello");})`
+3. / will be considered as division operator
+`a = b`
+`/Error/i.test(str) && fail();`
+This will be interpreted as
+`a = b/Error/i.test(str) && fail();`
+
+/Error/i is regular expression used to test string 'str'.
 
