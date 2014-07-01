@@ -30,12 +30,12 @@ a = b(f()); // which is wrong and prone to error.
 
 Semicolons should be inserted always if next line starts with one of 5 operators - '(','[','/','+','-'
 1. ( will be interpreted as beginning of an expression
-var x;
-a = b(f());
+`var x;`
+`a = b(f());`
 2. [ will be considered as start of array notation
-`var x`
-`a = b`
-`['a','b','c'].forEach(function(){console.log("hello");});`
+``var x``
+``a = b``
+``['a','b','c'].forEach(function(){console.log("hello");});``
 The above code will be interpreted as
 `var x`
 `a = b['a','b','c'].forEach(function(){console.log("hello");})`
