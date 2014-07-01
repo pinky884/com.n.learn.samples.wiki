@@ -47,3 +47,15 @@ This will be interpreted as
 
 /Error/i is regular expression used to test string 'str'.
 
+Also when big self invoking functions are defined in seperate files and semi-colons are not inserted.
+Eg: file1.js
+   (function(){// blah blah code})()
+   file2.js
+(function(){// blah blah code})()
+
+When both files are used together, the functions will be interpreted by js engine as follows
+(function(){// blah blah code})()(function(){// blah blah code})() 
+which is error prone.
+
+**_Hence it is always safe to start self invoking functions with semi-colon_**
+;(function(){// blah blah code})()
