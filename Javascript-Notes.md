@@ -8,14 +8,14 @@ gives false value because toString() of Date object returns date as "Fri Dec 31 
 In order to compare date with String, we need to write a custom function that returns date in the acceptable format.
 Eg:
 
-`function dateYMD(date){
-   return date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate();
-}
+``function dateYMD(date){`
+   `return date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate();`
+`}`
 
-var today = new Date("1999/12/31");
+`var today = new Date("1999/12/31");`
 
-"1999/12/31" == dateYMD(today);
-`
+`"1999/12/31" == dateYMD(today);`
+```
 
 
 
