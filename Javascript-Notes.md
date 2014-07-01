@@ -18,7 +18,7 @@ Eg:
 ```
 **Rules to follow if semiColons are omitted.**
 
-* Semi-colons are automatically inserted by the javascript engine at the end of line,block or a function.
+* Semi-colons are automatically inserted by the javascript engine before a }, at the end of line,or at the end of a block.
 * Semi-colons should be inserted depending on the context of code/expression in next line.
    Eg: var x
        a = b
@@ -59,3 +59,7 @@ which is error prone.
 
 **_Hence it is always safe to start self invoking functions with semi-colon_**
 `;(function(){// blah blah code})()`
+
+* Never put a newline before return,throw,break,continue statements or ++,--
+* Semi-colons are never inserted in a for loop or as empty statements in a loop
+function someFunc(){while(true)} // parse error. ; should be inserted after while statement.
