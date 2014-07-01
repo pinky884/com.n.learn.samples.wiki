@@ -11,7 +11,9 @@ Eg:
 `function dateYMD(date){
    return date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate();
 }
+
 var today = new Date("1999/12/31");
+
 "1999/12/31" == dateYMD(today);
 `
 
