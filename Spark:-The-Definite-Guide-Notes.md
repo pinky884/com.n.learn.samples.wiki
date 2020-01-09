@@ -27,3 +27,79 @@ Physical planning:
 After successfully creating an optimized logical plan, Spark then begins the physical planning process. The physical plan, often called a Spark plan, specifies how the logical plan will execute on the cluster by generating different physical execution strategies and comparing them through a cost model.After successfully creating an optimized logical plan, Spark then begins the physical planning process. The physical plan, often called a Spark plan, specifies how the logical plan will execute on the cluster by generating different physical execution strategies and comparing them through a cost model.
 
 Finally the RDD's and transformations are performed and the results are returned.
+
+## Chapter 5- Basic Structured operations Notes
+DataFrame Transformations:
+1. Add a column
+2. Remove a column
+3. Change the order of columns
+4. Rename a column
+
+DF Select example:
+df.select("DEST_COUNTRY_NAME") --> Where DEST_COUNTRY_NAME is a column of dataframe.
+
+Select and Expression:
+from pyspark.sql.functions import expr, col, colum 
+Few examples:
+```df.select(expr("DEST_COUNTRY_NAME AS destination"))
+df.selectExpr("DEST_COUNTRY_NAME as newColumnName", "DEST_COUNTRY_NAME")
+# in Python
+df.selectExpr(
+  "*", # all original columns
+  "(DEST_COUNTRY_NAME = ORIGIN_COUNTRY_NAME) as withinCountry")
+# in Python
+df.selectExpr("avg(count)", "count(distinct(DEST_COUNTRY_NAME))")
+The above equivalent in sql is given below:
+SELECT avg(count), count(distinct(DEST_COUNTRY_NAME)) FROM dfTable
+```
+
+Converting to Spark Literals:
+```# in Python
+from pyspark.sql.functions import lit
+df.select(expr("*"), lit(1).alias("One"))```
+
+Adding Columns:
+```
+df.withColumn("numberOne", lit(1))
+The equivalent of sql is - SELECT *, 1 as numberOne FROM dfTable
+df.withColumn("withinCountry", expr("ORIGIN_COUNTRY_NAME == DEST_COUNTRY_NAME"))
+```
+
+Renaming Column:
+```
+# in Python
+df.withColumnRenamed("DEST_COUNTRY_NAME", "dest") . --> renames column name from DEST_COUNTRY_NAME to dest.
+```
+
+selecting columns with long names or special characters:
+Spark uses ` to escape space or any other special characters in column name.
+Ex: 
+```
+# in Python
+dfWithLongColName.selectExpr(
+    "`This Long Column-Name`",
+    "`This Long Column-Name` as `new col`")\
+  .show(2)
+Above example the dataframe column name is This Long Column-Name
+```
+
+### Case Sensitivity
+By default, spark is case sensitive. To make it case insensitive, following needs to be done
+set spark.sql.caseSensitive true
+
+Removing Columns:
+```df.drop("ORIGIN_COUNTRY_NAME")```
+
+### Changing a Column’s Type (cast):
+df.withColumn("count2", col("count").cast("long"))
+
+### Row Filterting examples:
+```
+df.filter(col("count") < 2).show(2)
+df.where("count < 2").show(2)
+```
+### Getting unique rows:
+```
+# in Python
+df.select("ORIGIN_COUNTRY_NAME", "DEST_COUNTRY_NAME").distinct().count()
+```
