@@ -54,8 +54,7 @@ SELECT avg(count), count(distinct(DEST_COUNTRY_NAME)) FROM dfTable
 ```
 
 Converting to Spark Literals:
-```# in Python
-from pyspark.sql.functions import lit
+```from pyspark.sql.functions import lit
 df.select(expr("*"), lit(1).alias("One"))```
 
 Adding Columns:
@@ -67,15 +66,13 @@ df.withColumn("withinCountry", expr("ORIGIN_COUNTRY_NAME == DEST_COUNTRY_NAME"))
 
 Renaming Column:
 ```
-# in Python
 df.withColumnRenamed("DEST_COUNTRY_NAME", "dest") . --> renames column name from DEST_COUNTRY_NAME to dest.
 ```
 
 selecting columns with long names or special characters:
 Spark uses ` to escape space or any other special characters in column name.
-Ex: 
+Ex in python: 
 ```
-# in Python
 dfWithLongColName.selectExpr(
     "`This Long Column-Name`",
     "`This Long Column-Name` as `new col`")\
@@ -91,15 +88,11 @@ Removing Columns:
 ```df.drop("ORIGIN_COUNTRY_NAME")```
 
 ### Changing a Column’s Type (cast):
-df.withColumn("count2", col("count").cast("long"))
+```df.withColumn("count2", col("count").cast("long"))```
 
 ### Row Filterting examples:
-```
-df.filter(col("count") < 2).show(2)
-df.where("count < 2").show(2)
-```
+```df.filter(col("count") < 2).show(2)
+df.where("count < 2").show(2)```
+
 ### Getting unique rows:
-```
-# in Python
-df.select("ORIGIN_COUNTRY_NAME", "DEST_COUNTRY_NAME").distinct().count()
-```
+```df.select("ORIGIN_COUNTRY_NAME", "DEST_COUNTRY_NAME").distinct().count()```
