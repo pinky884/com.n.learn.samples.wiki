@@ -65,20 +65,16 @@ df.withColumn("withinCountry", expr("ORIGIN_COUNTRY_NAME == DEST_COUNTRY_NAME"))
 ```
 
 Renaming Column:
-```
-df.withColumnRenamed("DEST_COUNTRY_NAME", "dest") . --> renames column name from DEST_COUNTRY_NAME to dest.
-```
+renames column name from DEST_COUNTRY_NAME to dest.
+```df.withColumnRenamed("DEST_COUNTRY_NAME", "dest")```
 
 selecting columns with long names or special characters:
 Spark uses ` to escape space or any other special characters in column name.
-Ex in python: 
-```
-dfWithLongColName.selectExpr(
+Ex in python: below example the dataframe column name is This Long Column-Name 
+```dfWithLongColName.selectExpr(
     "`This Long Column-Name`",
     "`This Long Column-Name` as `new col`")\
-  .show(2)
-Above example the dataframe column name is This Long Column-Name
-```
+  .show(2)```
 
 ### Case Sensitivity
 By default, spark is case sensitive. To make it case insensitive, following needs to be done
