@@ -53,42 +53,43 @@ The above equivalent in sql is given below:
 SELECT avg(count), count(distinct(DEST_COUNTRY_NAME)) FROM dfTable
 ```
 
-Converting to Spark Literals:
-```from pyspark.sql.functions import lit
-df.select(expr("*"), lit(1).alias("One"))```
+### Converting to Spark Literals:
+`from pyspark.sql.functions import lit
+df.select(expr("*"), lit(1).alias("One"))`
 
-Adding Columns:
-```
-df.withColumn("numberOne", lit(1))
+
+### Adding Columns:
+`df.withColumn("numberOne", lit(1))
+df.withColumn("withinCountry", expr("ORIGIN_COUNTRY_NAME == DEST_COUNTRY_NAME"))`
+
 The equivalent of sql is - SELECT *, 1 as numberOne FROM dfTable
-df.withColumn("withinCountry", expr("ORIGIN_COUNTRY_NAME == DEST_COUNTRY_NAME"))
-```
 
-Renaming Column:
+### Renaming Column:
 renames column name from DEST_COUNTRY_NAME to dest.
-```df.withColumnRenamed("DEST_COUNTRY_NAME", "dest")```
+`df.withColumnRenamed("DEST_COUNTRY_NAME", "dest")`
 
-selecting columns with long names or special characters:
+### selecting columns with long names or special characters:
 Spark uses ` to escape space or any other special characters in column name.
 Ex in python: below example the dataframe column name is This Long Column-Name 
-```dfWithLongColName.selectExpr(
+
+`dfWithLongColName.selectExpr(
     "`This Long Column-Name`",
     "`This Long Column-Name` as `new col`")\
-  .show(2)```
+  .show(2)`
 
 ### Case Sensitivity
 By default, spark is case sensitive. To make it case insensitive, following needs to be done
 set spark.sql.caseSensitive true
 
-Removing Columns:
-```df.drop("ORIGIN_COUNTRY_NAME")```
+### Removing Columns:
+`df.drop("ORIGIN_COUNTRY_NAME")`
 
 ### Changing a Column’s Type (cast):
-```df.withColumn("count2", col("count").cast("long"))```
+`df.withColumn("count2", col("count").cast("long"))`
 
 ### Row Filterting examples:
-```df.filter(col("count") < 2).show(2)
-df.where("count < 2").show(2)```
+`df.filter(col("count") < 2).show(2)
+df.where("count < 2").show(2)`
 
 ### Getting unique rows:
-```df.select("ORIGIN_COUNTRY_NAME", "DEST_COUNTRY_NAME").distinct().count()```
+`df.select("ORIGIN_COUNTRY_NAME", "DEST_COUNTRY_NAME").distinct().count()`
