@@ -98,7 +98,6 @@ df.where("count < 2").show(2)`
 Dataframes are immutable ie they cannot be modified. So in order add data to a dataframe you will have to concatenate with other dataframe using union operation.
 In order to perform union operation on 2 dataframes, the no of columns and schema must be same for both the dataframes.
 To more explicitly specify sort direction, you need to use the asc and desc functions if operating on a column. These allow you to specify the order in which a given column should be sorted:
-`# in Python
-from pyspark.sql.functions import desc, asc
+`from pyspark.sql.functions import desc,asc
 df.orderBy(expr("count desc")).show(2)
 df.orderBy(col("count").desc(), col("DEST_COUNTRY_NAME").asc()).show(2)`
