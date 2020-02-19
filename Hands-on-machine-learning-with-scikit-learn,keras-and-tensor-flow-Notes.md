@@ -1,0 +1,50 @@
+# chapter 1
+
+Data Mining: Applying ML techniques to dig into large amounts of data helps to discover data patterns that were not apparent immedietly.
+
+Machine Learning is great for
+1. Problems for which existing solutions take a lot of fine tuning or long list of rules. 1 single ML algorithm can adapt to changes easily without much code changes.
+2. Complex problems for which traditinal approach wont yeild good results. The ML algorithms can come with a solution
+3. Fluctuation environments - ML algorithms can adapt to changing environments easily.
+4. Getting insights about complex problems and large amounts of data.
+
+Types of machine learning systems:
+There are many types of machine learning systems based on the following criteria
+1. Whether the model is trained by human intervention(supervised,unsupervised,semi-supervised,reinforncement learning techniques)
+2. Whether or not they can learn on the fly(online versus batch learning)
+3. Whether they work by simply comparing new data points to known data points, or instead by detecting patterns in the training data and building a predictive model, much like scientists do (instance-based versus model-based learning)
+
+These criterias can be combined in any order and can be used to solve a problem.
+
+ML algorithms can be categorised based on the amount and type of supervision they get while training the model. Based on this, they are categorised into the following
+1. Supervised learning
+2. Unsupervised learning
+3. semi supervised learning
+4. Reinforcement learning
+
+SUPERVISED LEARNING:
+Here, while training the model, the model is fed with desired values also which are called as labels.
+- In classification model, typical ex is spam filter identification model. While training the model, it will be fed with a set of features(emails) and model has to classify if email is a spam/ham.
+- In prediction models, during training the models will be fed with features as well as labels and based on this, the model would predict the next value. These type of models are called regression models and examples are predicting the price of a car or house. To predict the price of a car, model is fed with set of features(speed of car, engine capacity etc )along with its price using which the model would predict the future price.
+
+Supervised learning models exs - k-Nearest neighbours,linear regression, logistic regression,decision tree and random forest,neural networks.
+
+Difference between Attribute and feature:
+In Ml, an attribute is a data type like for example mileage.
+Feature is attribute plus its value like mileage=30
+
+UNSUPERVISED LEARNING:
+Here there are no lables while training the model. The model has to learn on its own without any teacher.
+SEMISUPERVISED LEARNING:
+Since labeling data is usually time-consuming and costly, you will often have plenty of unlabeled instances, and few labeled instances. Some algorithms can deal with data that’s partially labeled. This is called semisupervised learning.
+REINFORCEMENT LEARNING:
+The learning system, called an agent in this context, can observe the environment, select and perform actions, and get rewards in return (or penalties in the form of negative rewards). It must then learn by itself what is the best strategy, called a policy, to get the most reward over time. A policy defines what action the agent should choose when it is in a given situation.
+BATCH TRAINING"
+In batch learning, the system is incapable of learning incrementally: it must be trained using all the available data. This will generally take a lot of time and computing resources, so it is typically done offline. First the system is trained, and then it is launched into production and runs without learning anymore; it just applies what it has learned. This is called offline learning.
+If trainning is required, then model is trained seperately, and is build and deployed so that the new version is replaced with the older version.
+ONLINE LEARNING:
+In online learning, you train the system incrementally by feeding it data instances sequentially, either individually or in small groups called mini-batches. Each learning step is fast and cheap, so the system can learn about new data on the fly, as it arrives.Online learning is great for systems that receive data as a continuous flow (e.g., stock prices) and need to adapt to change rapidly or autonomously.
+Online learning algorithms can also be used to train systems on huge datasets that cannot fit in one machine’s main memory (this is called out-of-core learning). The algorithm loads part of the data, runs a training step on that data, and repeats the process until it has run on all of the data.
+One important parameter of online learning systems is how fast they should adapt to changing data: this is called the learning rate. If you set a high learning rate, then your system will rapidly adapt to new data, but it will also tend to quickly forget the old data (you don’t want a spam filter to flag only the latest kinds of spam it was shown). Conversely, if you set a low learning rate, the system will have more inertia; that is, it will learn more slowly, but it will also be less sensitive to noise in the new data or to sequences of nonrepresentative data points (outliers).
+A big challenge with online learning is that if bad data is fed to the system, the system’s performance will gradually decline. If it’s a live system, your clients will notice. For example, bad data could come from a malfunctioning sensor on a robot, or from someone spamming a search engine to try to rank high in search results. To reduce this risk, you need to monitor your system closely and promptly switch learning off (and possibly revert to a previously working state) if you detect a drop in performance. You may also want to monitor the input data and react to abnormal data (e.g., using an anomaly detection algorithm).
+
