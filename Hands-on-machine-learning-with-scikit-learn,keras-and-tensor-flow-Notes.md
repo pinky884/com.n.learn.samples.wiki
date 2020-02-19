@@ -48,3 +48,21 @@ Online learning algorithms can also be used to train systems on huge datasets th
 One important parameter of online learning systems is how fast they should adapt to changing data: this is called the learning rate. If you set a high learning rate, then your system will rapidly adapt to new data, but it will also tend to quickly forget the old data (you don’t want a spam filter to flag only the latest kinds of spam it was shown). Conversely, if you set a low learning rate, the system will have more inertia; that is, it will learn more slowly, but it will also be less sensitive to noise in the new data or to sequences of nonrepresentative data points (outliers).
 A big challenge with online learning is that if bad data is fed to the system, the system’s performance will gradually decline. If it’s a live system, your clients will notice. For example, bad data could come from a malfunctioning sensor on a robot, or from someone spamming a search engine to try to rank high in search results. To reduce this risk, you need to monitor your system closely and promptly switch learning off (and possibly revert to a previously working state) if you detect a drop in performance. You may also want to monitor the input data and react to abnormal data (e.g., using an anomaly detection algorithm).
 
+### CHALLENGES OF MACHINE LEARNING
+The main reason for not getting desired results for a model is either the algorithm is not right or you dont have the right data. Mostly having the right data is the complex problem that choosing an algorithm.
+
+### What is feature engineering?
+The critical part of success of machine learning algorithm is coming up with relevant number of good features to train on. This process is called feature engineering and is dependent on the following:
+1. Feature selection (selecting the relevant features to train among the existing features)
+2. Feature extraction (combining existing features to come up with a new one)
+3. Creating new features by combining/extracting existing features.
+
+### What is overfitting?
+AS humans we tend to overgenaralize things ie. for example if a taxi rips you off then you are tempted to say that all taxi drivers are thieves. Machines can also fall into the same trap if we are not careful. In machine learning this is called overfitting. It means the algorithm works well with training data but it does not generalize well.
+
+### Testing and validating model
+The only way to test the model with new data set is to actually run the model with new data set and compare the results. But its risky to do this after pushing the model to production as users might complain about poor performance. Instead you split the data into 2 sets namely
+* training set
+* test set 
+So you train the model using the training set and test the model for new cases using test set. Then you compare the results of test set predicted values and find the error rate. The error rate on new set is called genaralisation error or out-of-sample error and it helps you to evaluate the performance of your model on new cases.This value tells how well your model will perform on cases it has never seen before.
+If the training error is low ie your model makes few mistakes on training set but generalisation error is high then your model is overfitting the training data.
