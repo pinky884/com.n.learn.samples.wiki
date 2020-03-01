@@ -66,3 +66,14 @@ The only way to test the model with new data set is to actually run the model wi
 * test set 
 So you train the model using the training set and test the model for new cases using test set. Then you compare the results of test set predicted values and find the error rate. The error rate on new set is called genaralisation error or out-of-sample error and it helps you to evaluate the performance of your model on new cases.This value tells how well your model will perform on cases it has never seen before.
 If the training error is low ie your model makes few mistakes on training set but generalisation error is high then your model is overfitting the training data.
+
+## Chapter 2
+### Pipeline
+A sequence of data processing components is called a data pipeline. Pipelines are very common in Machine Learning systems, since there is a lot of data to manipulate and many data transformations to apply.
+
+Components typically run asynchronously. Each component pulls in a large amount of data, processes it, and spits out the result in another data store. Then, some time later, the next component in the pipeline pulls this data and spits out its own output. Each component is fairly self-contained: the interface between components is simply the data store. This makes the system simple to grasp (with the help of a data flow graph), and different teams can focus on different components. Moreover, if a component breaks down, the downstream components can often continue to run normally (at least for a while) by just using the last output from the broken component. This makes the architecture quite robust.
+
+On the other hand, a broken component can go unnoticed for some time if proper monitoring is not implemented. The data gets stale and the overall system’s performance drops.
+
+Created virtual env for handlson-ml exercises under ~/work/stretch/handson-ml2-master.
+Command to activate python3 virtual env - source ml_handson_env/bin/activate
